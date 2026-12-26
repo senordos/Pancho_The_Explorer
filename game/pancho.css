@@ -59,11 +59,11 @@ canvas {
 .touch-control span {
     position: absolute; top: 87.5%; height: 8.3333%;
     background-image: url('tiles/spritesheet_controls.png');
-    background-size: 400% 100%; image-rendering: pixelated; pointer-events: none;
+    background-size: 500% 100%; image-rendering: pixelated; pointer-events: none;
 }
 .touch-left span { left: 40%; width: 40%; background-position: 0 0; }
-.touch-right span { left: 27.2727%; width: 18.1818%; background-position: 33.333% 0; }
-.touch-up span { left: 81.25%; width: 12.5%; background-position: 66.667% 0; }
+.touch-right span { left: 27.2727%; width: 18.1818%; background-position: 25% 0; }
+.touch-up span { left: 81.25%; width: 12.5%; background-position: 50% 0; }
 
 #fsOverlay {
     position: absolute;
