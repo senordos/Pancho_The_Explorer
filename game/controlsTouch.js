@@ -75,6 +75,10 @@ function getTouchPoints(event)
 
 function getTouchRegionForX(x)
 {
+	// These boundaries match the visual controls: left occupies the first
+	// 160 pixels of the game, right continues to its midpoint, and jump uses
+	// everything beyond that. Since x is a screen coordinate, the same regions
+	// extend into the margins beside a centered canvas.
 	if (x <= (160 * canvasScale + margin)) {
 		return "left";
 	}
@@ -163,8 +167,26 @@ function setTouchRegionForPointer(id, x)
 	syncTouchButtonState();
 }
 
+function isTouchControlEvent(event)
+{
+	var target = event && event.target;
+	if (!target) { return false; }
+
+	var tag = target.tagName && target.tagName.toUpperCase();
+	if (tag == 'BUTTON' && target.classList && target.classList.contains('touch-control')) {
+		return true;
+	}
+
+	return Boolean(target.closest && target.closest('#touchControls button'));
+}
+
 function onTouchStart(event)
 {
+	// The visible controls have their own handlers. Do not classify their
+	// pointer a second time when this event bubbles through the full-screen
+	// game-area listener.
+	if (isTouchControlEvent(event)) { return; }
+
 	// Keep the active pointer captured so browser gestures do not interrupt the
 	// control while the finger is still down. This is especially useful on Safari.
 	if (event && typeof event.pointerId === 'number' && event.target && event.target.setPointerCapture) {
@@ -172,15 +194,10 @@ function onTouchStart(event)
 	}
 
 	// Avoid default browser behavior (scroll/selection/zoom) but only when
-	// interacting with the canvas/game area. Allow touches on HTML buttons
-	// to generate normal click events.
+	// interacting with the full-screen game area. The visible controls keep
+	// their own handlers so their normal button behavior remains intact.
 	try {
-		var targ = event.target;
-		var tag = targ && targ.tagName && targ.tagName.toUpperCase();
-		var insideButton = (tag === 'BUTTON') || (targ.closest && targ.closest('button'));
-		if (!insideButton) {
-			if (event && event.preventDefault) { event.preventDefault(); }
-		}
+		if (event && event.preventDefault) { event.preventDefault(); }
 	} catch (e) {}
 
 	var points = getTouchPoints(event);
@@ -205,6 +222,8 @@ function onTouchStart(event)
 
 function onTouchMove(event)
 {
+	if (isTouchControlEvent(event)) { return; }
+
 	// Prevent the browser from doing its default thing (scroll, zoom)
 	if (event && event.preventDefault) { event.preventDefault(); }
 
@@ -225,18 +244,16 @@ function onTouchMove(event)
 
 function onTouchEnd(event)
 {
+	if (isTouchControlEvent(event)) { return; }
+
 	if (event && typeof event.pointerId === 'number' && event.target && event.target.releasePointerCapture) {
 		try { event.target.releasePointerCapture(event.pointerId); } catch (e) {}
 	}
 
-	// preventDefault on touchend only when touch started on canvas
+	// This listener handles only taps that started in the game area; the
+	// visible controls retain their own button event handling.
 	try {
-		var targ = event.target;
-		var tag = targ && targ.tagName && targ.tagName.toUpperCase();
-		var insideButton = (tag === 'BUTTON') || (targ.closest && targ.closest('button'));
-		if (!insideButton) {
-			if (event && event.preventDefault) { event.preventDefault(); }
-		}
+		if (event && event.preventDefault) { event.preventDefault(); }
 	} catch (e) {}
 
 	var points = getTouchPoints(event);
@@ -253,6 +270,8 @@ function onTouchEnd(event)
 
 function onTouchCancel(event)
 {
+	if (isTouchControlEvent(event)) { return; }
+
 	if (event && typeof event.pointerId === 'number' && event.target && event.target.releasePointerCapture) {
 		try { event.target.releasePointerCapture(event.pointerId); } catch (e) {}
 	}

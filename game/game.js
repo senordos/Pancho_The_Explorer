@@ -87,8 +87,11 @@ var touchable = ISMOBILE;
 console.log("screen touchable status=" + touchable);
 if(touchable)
 {
-	var canvasEl = document.getElementById('gameCanvas');
-	var targetEl = canvasEl || document;
+	// Listen across the full game screen rather than only the canvas. On wide
+	// displays the canvas is centered, so this also keeps the off-canvas space
+	// on either side responsive to the touch-control regions.
+	var gameScreenEl = document.getElementById('fullscreen');
+	var targetEl = gameScreenEl || document;
 
 	if (window.PointerEvent) {
 		targetEl.addEventListener('pointerdown', onTouchStart, { passive: false });
