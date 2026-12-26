@@ -302,9 +302,7 @@ function drawEnemies()
 				 animXOffset = enemies[i].getDrawXCoord(gameFrame);
 				 //bctx.drawImage(enemies[i].image, animXOffset, animYOffset,64,64, enemies[i].x - mapOffsetX, enemies[i].y - mapOffsetY,64,64);
 
-				 var sourceScale = animYOffset >= 896 && animYOffset < 960 ? 1 : 4;
-				 var spriteSheet = sourceScale == 1 ? bridgeSprites : imageSprites;
-				 bctx.drawImage(spriteSheet, Math.floor(animXOffset) / sourceScale, Math.floor(animYOffset) / sourceScale,enemies[i].w / sourceScale,enemies[i].h / sourceScale, Math.floor(enemies[i].x - mapOffsetX), Math.floor(enemies[i].y - mapOffsetY),enemies[i].w,enemies[i].h);
+				 bctx.drawImage(imageSprites, Math.floor(animXOffset) / 4, Math.floor(animYOffset) / 4,enemies[i].w / 4,enemies[i].h / 4, Math.floor(enemies[i].x - mapOffsetX), Math.floor(enemies[i].y - mapOffsetY),enemies[i].w,enemies[i].h);
 			}
 	 }
 }

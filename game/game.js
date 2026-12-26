@@ -233,9 +233,6 @@ bricksSpritesheet = new Image();
 
 imageSprites = new Image();
 imageSprites.src = "tiles/spritesheet_objects_16.png";
-// The bridge row contains sub-grid detail that cannot be represented at 16px.
-var bridgeSprites = new Image();
-bridgeSprites.src = "tiles/spritesheet_objects_64.png";
 
 
 
@@ -965,7 +962,8 @@ function checkEnemyCollisions(player)
 										if (chilliCounter <= 0 && !chilliBonusAwardedByLevel[level])
 										{
 											chilliBonusAwardedByLevel[level] = true;
-											player1.lives += 2;
+											//award +2 lives for finding all chillies in the level
+										    player1.lives += 2;
 											sound.playSound(SND_EXTRALIFEx2);
 										}
 										break;

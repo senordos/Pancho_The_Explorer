@@ -8,7 +8,7 @@ function EnemyEagle1()
     this.active = true;
     this.stompable = true;
 
-    this.image_src = "tiles/spritesheet_Objects_64.png";
+    this.image_src = "tiles/spritesheet_objects_16.png";
 
     this.animXOffset = 0;
     this.animYOffset = 1280;

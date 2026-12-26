@@ -26,6 +26,20 @@ Follow the surrounding vanilla JavaScript style: four-space indentation in new c
 
 Test changes in a browser on both keyboard and touch-capable viewports where relevant. Verify level loading, collision/physics, restart and exit flow, and relevant sound controls. For level edits, export JSON, rebuild `leveldata.js`, then play the changed level from its query parameter. There is no coverage target or test-file convention currently.
 
+## Authorship and future performance work
+
+The owner values having written the game themselves and currently prefers advice and diagnosis over unsolicited code changes or optimization. Treat the observations below as leads to investigate if a problem arises, not a backlog that needs implementing. Explain the evidence and options so the owner can choose how to proceed; follow any specific request they make. The HTML5 control overlay is an exception to the owner's authorship of the game.
+
+A source review identified these possible improvements, but did not profile the game or establish that they are needed:
+
+1. `checkWorldCollisions()` scans the entire tile map for each world-interacting sprite, separately for each movement axis. If collision work is slow, investigate checking only tiles covered by the sprite's target or swept bounds. Preserve collision order and behavior for hazards, vines, boundaries and large or fast-moving sprites.
+2. `drawBricks()` scans the whole map even though it draws only visible tiles. If rendering is slow, consider iterating visible rows and columns; cached map chunks are a possible later step.
+3. The loop uses a 20 ms `setInterval`. If timing or animation is a problem, consider `requestAnimationFrame` for rendering with a capped fixed-step simulation. Check that the existing game feel and timing are preserved.
+4. All level data and music tracks are loaded up front, and the audio loader decodes the tracks. If startup time or memory is a problem, consider loading levels and music as needed, with appropriate preloading and error handling.
+5. Entity creation uses `eval`, some state and loop variables are global, and objects are created repeatedly. A constructor registry, better-scoped state, image reuse or projectile pooling may help reliability or allocation pressure if those become issues. These are separate changes and should be justified individually.
+
+The review also noted a duplicate `EnemyMonkey2.js` script include and a controls image created during drawing. Measure before prioritizing performance work, and compare before and after on representative levels and devices. An earlier, unresolved local-versus-Azure iPad performance investigation is documented in `.agent.md`; investigate the actual environment and profile before attributing its cause.
+
 ## Versioning & Release Notes
 
 - Use the release format `v0.06.xx` for the current day’s work, where `06` is the day-based series and `xx` is the incremental deployment number for that day.

@@ -6,10 +6,7 @@ In Mexico maps, set newly placed tile objects to 64×64 in Tiled: the tileset's
 grid render setting applies to tile layers, while tile objects have their own
 size. Existing objects retain their original sizes and positions.
 
-After editing a 64-pixel sheet, regenerate its 16-pixel counterpart using
-nearest-neighbour sampling at 25% in each dimension. Each 4×4 block in the
-editing sheet should contain the same RGBA colour to preserve the appearance.
-The bridge row in the objects sheet contains sub-grid details, so the game
-draws that row from the 64-pixel sheet to preserve those details exactly.
-Commit both sheets together, then export any changed Tiled levels and rebuild
-leveldata.js as described in the repository guidelines.
+Edit the 16-pixel sheets directly, keeping the existing tile and sprite layout.
+Bridges also use the objects sheet at 16 pixels; their fine details are simplified
+to fit that grid. Export any changed Tiled levels and rebuild leveldata.js as
+described in the repository guidelines.

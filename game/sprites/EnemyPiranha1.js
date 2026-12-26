@@ -9,7 +9,7 @@ function EnemyPiranha1()
     this.visible = true; //this will be used as false when not jumping
     this.stompable = false;
 
-    this.image_src = "tiles/spritesheet_Objects_64.png";
+    this.image_src = "tiles/spritesheet_objects_16.png";
 
     this.animXOffset = 0;
     this.animYOffset = 1472;

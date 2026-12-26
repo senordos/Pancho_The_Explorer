@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pancho Sprite Editor</title>
+    <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="brand-mark">P</span><div><h1>Pancho Sprite Editor</h1><p>A LITTLE PIXEL WORKSHOP</p></div></div>
+    <div class="file-actions"><span id="filename">Untitled sheet</span><button id="new" class="button secondary">New sheet</button><label class="button secondary">Open PNG<input id="open" type="file" accept="image/png" hidden></label><button id="save" class="button primary">Save PNG <span>↓</span></button></div>
+</header>
+<main class="workspace">
+    <aside class="panel tools-panel">
+        <div class="panel-heading"><span>01</span> TOOLS</div>
+        <div class="tools" id="tools">
+            <button data-tool="pencil" class="tool active" title="Pencil (P)"><b>✎</b><span>Pencil</span></button>
+            <button data-tool="eraser" class="tool" title="Eraser (E)"><b>◇</b><span>Eraser</span></button>
+            <button data-tool="line" class="tool" title="Line (L)"><b>╱</b><span>Line</span></button>
+            <button data-tool="circle" class="tool" title="Ellipse (O)"><b>○</b><span>Circle</span></button>
+            <button data-tool="fill" class="tool" title="Fill (F)"><b>▰</b><span>Fill</span></button>
+            <button data-tool="eyedropper" class="tool" title="Eyedropper (I)"><b>⌁</b><span>Pick</span></button>
+        </div>
+        <div class="tool-actions"><button id="undo" title="Undo (Ctrl/Cmd+Z)">↶ Undo</button><button id="redo" title="Redo (Ctrl/Cmd+Shift+Z)">↷ Redo</button></div>
+        <div class="colour-section"><div class="panel-heading"><span>02</span> COLOUR</div><div class="colour-current"><input type="color" id="colour" value="#dc5738" aria-label="Current colour"><div><strong>Current colour</strong><input id="hex" value="#DC5738" maxlength="7" aria-label="Hex colour"></div></div><div id="palette" class="palette" aria-label="Colour palette"></div><p class="hint">Use Pick to sample a colour from your artwork.</p></div>
+    </aside>
+    <section class="panel editor-panel">
+        <div class="editor-head"><div><div class="eyebrow">PIXEL CANVAS</div><p id="selection-label">Tile 1, 1 · 16 × 16 px</p></div><label class="check"><input type="checkbox" id="grid" checked> Grid</label></div>
+        <div class="canvas-stage"><div class="canvas-wrap checker"><canvas id="editor" aria-label="Pixel drawing canvas"></canvas></div></div>
+        <div class="editor-footer"><span><i></i> <span id="coordinates">Ready to draw</span></span><span id="canvas-size">16 × 16 PX</span></div>
+    </section>
+    <aside class="right-column">
+        <section class="panel sheet-panel"><div class="section-title"><div><div class="eyebrow">YOUR ARTWORK</div><h2>Sprite sheet</h2></div><span class="badge">16 PX GRID</span></div><p class="description">Choose a tile to edit. The original sheet layout is preserved.</p><div class="sheet-controls"><label>Columns <input id="select-width" type="number" min="1" max="16" value="1"></label><label>Rows <input id="select-height" type="number" min="1" max="16" value="1"></label></div><div class="sheet-scroll checker"><canvas id="sheet" aria-label="Sprite sheet selector"></canvas></div><div class="sheet-footer"><span id="sheet-size">160 × 16 px</span><div><button id="copy" title="Copy selected frame">Copy</button><button id="paste" title="Paste into selection">Paste</button></div></div></section>
+        <section class="panel animation-panel"><div class="section-title"><div><div class="eyebrow">BRING IT TO LIFE</div><h2>Animation</h2></div><span class="sparkle">✳</span></div><div class="animation-layout"><div class="preview-wrap checker"><canvas id="preview" width="128" height="128" aria-label="Animation preview"></canvas></div><div class="animation-fields"><label>Row <input id="anim-row" type="number" min="1" value="1"></label><label>Frames <input id="anim-count" type="number" min="1" value="4"></label><label>Frame time <div class="input-unit"><input id="anim-speed" type="number" min="30" max="5000" step="25" value="125"><span>ms</span></div></label></div></div><div class="preview-bottom"><button id="play" class="play">▶ <span>Playing</span></button><span id="frame-label">FRAME 1 / 4</span></div><p class="hint">Frames play from the first column, like Pancho. The game uses 125 ms per frame.</p></section>
+    </aside>
+</main>
+<footer class="statusbar"><span><span class="status-dot"></span> MADE FOR PANCHO</span><span id="message" role="status">Open a PNG sheet or start drawing.</span><span>YOUR WORK STAYS ON THIS DEVICE</span></footer>
+<script src="editor.js"></script>
+</body>
+</html>

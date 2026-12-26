@@ -9,7 +9,7 @@ function Enemy1()
     this.stompable = true;
 
     //this.image_src = "tiles/spritesheet_enemy1.png";
-    this.image_src = "tiles/spritesheet_Enemies_64.png";
+    this.image_src = "tiles/spritesheet_objects_16.png";
 
     this.animXOffset = 0;
     this.animYOffset = 128;
