@@ -6,6 +6,10 @@
 
 Author levels in `levels/` as Tiled `.tmx` files with matching exported `.json` files. `supportingfiles/buildlevels.py` generates `game/leveldata.js`; `supportingfiles/z_archive/` and `tiles_old/` are historical assets and should not be used for new work.
 
+## Deployment configuration
+
+Production is intended for the Azure Web App `panchotheexplorer`. Pushes to `master` trigger the Azure deployment workflow using a GitHub-hosted runner. The `development` workflow targets a self-hosted Linux runner on FishServer1 for local Ubuntu deployment; it can remain offline when local deployment is not needed. A Mac runner does not directly replace that server because the workflow writes to its local `/var/www/pancho/` directory.
+
 ## Build, Test, and Development Commands
 
 No package manager, bundler, linter, or automated test suite is configured.
