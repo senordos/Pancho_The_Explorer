@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link rel="stylesheet" href="pancho.css">
     
-    <title>Pancho the Explorer v0.09.02</title>
+    <title>Pancho the Explorer v0.09.03</title>
 </head>
 <body>
 
@@ -21,8 +21,9 @@
             <button id="fsButton">Start Fullscreen</button>
         </div>
         <div id="startSplash" aria-hidden="false">
+            <canvas id="splashFloor" width="1024" height="768" aria-hidden="true"></canvas>
             <div id="startSplashInner">
-                <h1>Pancho the Explorer</h1>
+                <h1 class="splashAccessibleTitle">Pancho the Explorer</h1>
                 <p>Play in fullscreen or windowed mode?</p>
                 <div class="startButtons">
                     <button id="start_fs">Fullscreen</button>
@@ -32,6 +33,41 @@
         </div>
     </section>
     <script src="leveldata.js"></script>
+    <script>
+        (function() {
+            var floor = document.getElementById('splashFloor');
+            var tiles = new Image();
+            var player = new Image();
+            var font = new Image();
+            Promise.all([tiles, player, font].map(function(image) {
+                return new Promise(function(resolve) { image.onload = resolve; });
+            })).then(function() {
+                var context = floor.getContext('2d');
+                context.imageSmoothingEnabled = false;
+                context.fillStyle = '#fff';
+                context.fillRect(0, 0, 1024, 768);
+                for (var x = 0; x < 1024; x += 64) {
+                    context.drawImage(tiles, 192, 128, 64, 64, x, 448, 64, 64);
+                    for (var y = 512; y < 768; y += 32) {
+                        context.drawImage(tiles, 192, 160, 64, 32, x, y, 64, 32);
+                    }
+                }
+                context.drawImage(player, 0, 0, 64, 64, 448, 384, 64, 64);
+                context.fillStyle = '#fffaaa';
+                context.fillRect(0, 0, 1024, 64);
+                var title = 'PANCHO THE EXPLORER';
+                for (var i = 0; i < title.length; i++) {
+                    var code = title.charCodeAt(i);
+                    if (code >= 65 && code <= 90) {
+                        context.drawImage(font, (code - 53) * 28 + 1, 0, 26, 32, 192 + i * 32, 16, 26, 32);
+                    }
+                }
+            });
+            tiles.src = 'tiles/spritesheet_mexico_64.png';
+            player.src = 'tiles/spritesheet_objects_64.png';
+            font.src = 'tiles/gfont1_working.png';
+        })();
+    </script>
     <script src="sprites/_Sprite.js"></script>
     <script src="sprites/_Bridge.js"></script>
     <script src="sprites/_ElMaloProjectileThrower.js"></script>
