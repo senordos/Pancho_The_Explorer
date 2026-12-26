@@ -106,6 +106,12 @@ function onWindowResize()
     if (top < 0) { top = 0; }
     canvasEl.style.top = top + 'px';
 
+    var controlsEl = document.getElementById('touchControls');
+    controlsEl.style.left = margin + 'px';
+    controlsEl.style.top = top + 'px';
+    controlsEl.style.width = SCALEDCANVASWIDTH + 'px';
+    controlsEl.style.height = SCALEDCANVASHEIGHT + 'px';
+
     // set the internal drawing transform to scale the drawing coordinate system
     ctx.setTransform(canvasScale,0,0,canvasScale,0,0);
 

@@ -421,7 +421,7 @@ function renderScreen()
 	drawBricks();
 	drawEnemies();  //and other sprites
 	drawPlayer();
-	if (ISMOBILE) { drawControls(); }
+	if (ISMOBILE && gameState != "PLAYING") { drawControls(); }
 	drawTextBoxes();
 
 	// Show frame rate 

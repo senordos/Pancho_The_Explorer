@@ -6,12 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link rel="stylesheet" href="pancho.css">
     
-    <title>Pancho the Explorer v0.08.01</title>
+    <title>Pancho the Explorer v0.09.01</title>
 </head>
 <body>
 
     <section id="fullscreen">
         <canvas id="gameCanvas" style="display:block"></canvas>
+        <div id="touchControls" hidden>
+            <button type="button" class="touch-control touch-left" aria-label="Move left"><span></span></button>
+            <button type="button" class="touch-control touch-right" aria-label="Move right"><span></span></button>
+            <button type="button" class="touch-control touch-up" aria-label="Jump"><span></span></button>
+        </div>
         <div id="fsOverlay" aria-hidden="false">
             <button id="fsButton">Start Fullscreen</button>
         </div>

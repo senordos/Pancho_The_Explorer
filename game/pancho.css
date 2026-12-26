@@ -45,6 +45,26 @@ canvas {
     outline: none;
 }
 
+#touchControls { position: absolute; z-index: 1; pointer-events: none; }
+#touchControls[hidden] { display: none; }
+.touch-control {
+    position: absolute; top: 0; height: 100%; padding: 0; border: 0;
+    background: transparent; pointer-events: auto; touch-action: none;
+    -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.touch-left { left: 0; width: 15.625%; }
+.touch-right { left: 15.625%; width: 34.375%; }
+.touch-up { left: 50%; width: 50%; }
+.touch-control span {
+    position: absolute; top: 87.5%; height: 8.3333%;
+    background-image: url('tiles/spritesheet_controls.png');
+    background-size: 400% 100%; image-rendering: pixelated; pointer-events: none;
+}
+.touch-left span { left: 40%; width: 40%; background-position: 0 0; }
+.touch-right span { left: 27.2727%; width: 18.1818%; background-position: 33.333% 0; }
+.touch-up span { left: 81.25%; width: 12.5%; background-position: 66.667% 0; }
+
 #fsOverlay {
     position: absolute;
     top: 0;

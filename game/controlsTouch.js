@@ -1,6 +1,61 @@
 
 var activeTouchRegions = {};
 
+function setupTouchControls()
+{
+	var controls = document.querySelectorAll('#touchControls button');
+	for (var i = 0; i < controls.length; i++) {
+		(function(button) {
+			var region = button.classList.contains('touch-left') ? 'left' :
+				(button.classList.contains('touch-right') ? 'right' : 'up');
+			button.addEventListener('contextmenu', function(event) { event.preventDefault(); });
+			button.addEventListener('touchstart', function(event) {
+				event.preventDefault();
+				if (window.PointerEvent) { return; }
+				for (var j = 0; j < event.changedTouches.length; j++) {
+					activeTouchRegions[event.changedTouches[j].identifier] = region;
+				}
+				syncTouchButtonState();
+			}, { passive: false });
+			function releaseTouches(event) {
+				if (window.PointerEvent) { return; }
+				event.preventDefault();
+				for (var j = 0; j < event.changedTouches.length; j++) {
+					clearTouchButtonForId(event.changedTouches[j].identifier);
+				}
+				syncTouchButtonState();
+			}
+			button.addEventListener('touchend', releaseTouches, { passive: false });
+			button.addEventListener('touchcancel', releaseTouches, { passive: false });
+			button.addEventListener('pointerdown', function(event) {
+				event.preventDefault();
+				activeTouchRegions[event.pointerId] = region;
+				try { button.setPointerCapture(event.pointerId); } catch (e) {}
+				syncTouchButtonState();
+			});
+			function release(event) {
+				clearTouchButtonForId(event.pointerId);
+				syncTouchButtonState();
+			}
+			button.addEventListener('pointerup', release);
+			button.addEventListener('pointercancel', release);
+			button.addEventListener('lostpointercapture', release);
+		})(controls[i]);
+	}
+	document.addEventListener('visibilitychange', function() {
+		if (document.hidden) { resetTouchButtons(); }
+	});
+}
+
+function updateTouchControls()
+{
+	var overlay = document.getElementById('touchControls');
+	var visible = ISMOBILE && gameState == 'PLAYING';
+	if (overlay.hidden == !visible) { return; }
+	if (!visible) { resetTouchButtons(); }
+	overlay.hidden = !visible;
+}
+
 function getTouchPoints(event)
 {
 	if (event && event.changedTouches && event.changedTouches.length) {

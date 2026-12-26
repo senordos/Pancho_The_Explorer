@@ -83,7 +83,7 @@ document.addEventListener("fullscreenchange", onWindowResize);
 document.addEventListener("webkitfullscreenchange", onWindowResize);
 
 
-var touchable = 'createTouch' in document;
+var touchable = ISMOBILE;
 console.log("screen touchable status=" + touchable);
 if(touchable)
 {
@@ -106,6 +106,7 @@ if(touchable)
 	// Prevent the iOS gesturestart default zoom behaviour (older iOS)
 	document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, false);
 	window.addEventListener('blur', resetTouchButtons);
+	setupTouchControls();
 }
 var touches = [];
 var t = 0;
@@ -1302,6 +1303,7 @@ function handleStatePlayerDied()
 
 function gameLoop()
 {
+		updateTouchControls();
 
 		var date = new Date();
 		var text;
