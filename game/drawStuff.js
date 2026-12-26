@@ -144,7 +144,7 @@ function drawBricks()
 								background[i].y < mapOffsetY + CANVASHEIGHT &&
 								background[i].y > mapOffsetY )
 						{
-							 bctx.drawImage(bricksSpritesheet, background[i].spritesheetPosX, background[i].spritesheetPosY, 64, 64, background[i].x - mapOffsetX, background[i].y - mapOffsetY, 64, 64);
+                             bctx.drawImage(bricksSpritesheet, background[i].spritesheetPosX / 4, background[i].spritesheetPosY / 4, 16, 16, background[i].x - mapOffsetX, background[i].y - mapOffsetY, 64, 64);
 						}
 				}
 
@@ -159,7 +159,7 @@ function drawBricks()
 								bricks[i].y < mapOffsetY + CANVASHEIGHT &&
 								bricks[i].y > mapOffsetY )
 						{
-							 bctx.drawImage(bricksSpritesheet, bricks[i].spritesheetPosX, bricks[i].spritesheetPosY, 64, 64, bricks[i].x - mapOffsetX, bricks[i].y - mapOffsetY, 64, 64);
+                             bctx.drawImage(bricksSpritesheet, bricks[i].spritesheetPosX / 4, bricks[i].spritesheetPosY / 4, 16, 16, bricks[i].x - mapOffsetX, bricks[i].y - mapOffsetY, 64, 64);
 						}
 				}
 		}
@@ -208,7 +208,7 @@ function drawPlayer()
 	 }
 
 
-	 bctx.drawImage(imageSprites, animXOffset,animYOffset,64,64, player1.x - mapOffsetX, player1.y - mapOffsetY,64,64);
+	 bctx.drawImage(imageSprites, animXOffset / 4,animYOffset / 4,16,16, player1.x - mapOffsetX, player1.y - mapOffsetY,64,64);
 
 	 //draw invicibility sphere
 	 //and play sound at same time
@@ -217,7 +217,7 @@ function drawPlayer()
 	 if  (player1.isInvincible
 		  && (Math.trunc((date.getTime() - player1.invincibleStartTime) / 500) % 2 == 0))
 	 {
-		bctx.drawImage(imageSprites, 0,2432,64,64, player1.x - mapOffsetX, player1.y - mapOffsetY,64,64);
+		bctx.drawImage(imageSprites, 0,608,16,16, player1.x - mapOffsetX, player1.y - mapOffsetY,64,64);
 		if ( ! player1.invincibleSoundHasPlayed ) 
 		{ 
 			sound.playSound(SND_INVINCIBLE);
@@ -302,7 +302,9 @@ function drawEnemies()
 				 animXOffset = enemies[i].getDrawXCoord(gameFrame);
 				 //bctx.drawImage(enemies[i].image, animXOffset, animYOffset,64,64, enemies[i].x - mapOffsetX, enemies[i].y - mapOffsetY,64,64);
 
-				 bctx.drawImage(imageSprites, Math.floor(animXOffset), Math.floor(animYOffset),enemies[i].w,enemies[i].h, Math.floor(enemies[i].x - mapOffsetX), Math.floor(enemies[i].y - mapOffsetY),enemies[i].w,enemies[i].h);
+				 var sourceScale = animYOffset >= 896 && animYOffset < 960 ? 1 : 4;
+				 var spriteSheet = sourceScale == 1 ? bridgeSprites : imageSprites;
+				 bctx.drawImage(spriteSheet, Math.floor(animXOffset) / sourceScale, Math.floor(animYOffset) / sourceScale,enemies[i].w / sourceScale,enemies[i].h / sourceScale, Math.floor(enemies[i].x - mapOffsetX), Math.floor(enemies[i].y - mapOffsetY),enemies[i].w,enemies[i].h);
 			}
 	 }
 }

@@ -449,27 +449,28 @@
         {
          "columns":7,
          "firstgid":1,
-         "image":"..\/game\/tiles\/spritesheet_mexico_64.png",
-         "imageheight":768,
-         "imagewidth":448,
+         "image":"..\/game\/tiles\/spritesheet_mexico_16.png",
+         "imageheight":192,
+         "imagewidth":112,
          "margin":0,
-         "name":"spritesheet_mexico_64",
+         "name":"spritesheet_mexico_16",
          "spacing":0,
          "tilecount":84,
-         "tileheight":64,
-         "tilewidth":64
+         "tileheight":16,
+         "tilerendersize":"grid",
+         "tilewidth":16
         }, 
         {
          "columns":10,
          "firstgid":85,
-         "image":"..\/game\/tiles\/spritesheet_objects_64.png",
-         "imageheight":2880,
-         "imagewidth":672,
+         "image":"..\/game\/tiles\/spritesheet_objects_16.png",
+         "imageheight":720,
+         "imagewidth":168,
          "margin":0,
          "name":"Objects",
          "spacing":0,
          "tilecount":450,
-         "tileheight":64,
+         "tileheight":16,
          "tileproperties":
             {
              "130":
@@ -484,20 +485,22 @@
                  "Name":"int"
                 }
             },
-         "tilewidth":64
+         "tilerendersize":"grid",
+         "tilewidth":16
         }, 
         {
          "columns":10,
          "firstgid":535,
-         "image":"..\/game\/tiles\/spritesheet_objects_64.png",
-         "imageheight":2880,
-         "imagewidth":672,
+         "image":"..\/game\/tiles\/spritesheet_objects_16.png",
+         "imageheight":720,
+         "imagewidth":168,
          "margin":0,
          "name":"Objects",
          "spacing":0,
          "tilecount":450,
-         "tileheight":64,
-         "tilewidth":64
+         "tileheight":16,
+         "tilerendersize":"grid",
+         "tilewidth":16
         }],
  "tilewidth":64,
  "type":"map",

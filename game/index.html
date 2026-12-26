@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link rel="stylesheet" href="pancho.css">
     
-    <title>Pancho the Explorer v0.09.03</title>
+    <title>Pancho the Explorer v0.09.04</title>
 </head>
 <body>
 
@@ -47,12 +47,12 @@
                 context.fillStyle = '#fff';
                 context.fillRect(0, 0, 1024, 768);
                 for (var x = 0; x < 1024; x += 64) {
-                    context.drawImage(tiles, 192, 128, 64, 64, x, 448, 64, 64);
+                    context.drawImage(tiles, 48, 32, 16, 16, x, 448, 64, 64);
                     for (var y = 512; y < 768; y += 32) {
-                        context.drawImage(tiles, 192, 160, 64, 32, x, y, 64, 32);
+                        context.drawImage(tiles, 48, 40, 16, 8, x, y, 64, 32);
                     }
                 }
-                context.drawImage(player, 0, 0, 64, 64, 448, 384, 64, 64);
+                context.drawImage(player, 0, 0, 16, 16, 448, 384, 64, 64);
                 context.fillStyle = '#fffaaa';
                 context.fillRect(0, 0, 1024, 64);
                 var title = 'PANCHO THE EXPLORER';
@@ -63,8 +63,8 @@
                     }
                 }
             });
-            tiles.src = 'tiles/spritesheet_mexico_64.png';
-            player.src = 'tiles/spritesheet_objects_64.png';
+            tiles.src = 'tiles/spritesheet_mexico_16.png';
+            player.src = 'tiles/spritesheet_objects_16.png';
             font.src = 'tiles/gfont1_working.png';
         })();
     </script>

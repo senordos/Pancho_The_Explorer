@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="180" height="19" tilewidth="64" tileheight="64" infinite="0" backgroundcolor="#ffffff" nextlayerid="4" nextobjectid="169">
- <tileset firstgid="1" name="spritesheet_mexico_64" tilewidth="64" tileheight="64" tilecount="84" columns="7">
-  <image source="../game/tiles/spritesheet_mexico_64.png" width="448" height="768"/>
+ <tileset firstgid="1" name="spritesheet_mexico_16" tilewidth="16" tileheight="16" tilecount="84" columns="7" tilerendersize="grid">
+  <image source="../game/tiles/spritesheet_mexico_16.png" width="112" height="192"/>
  </tileset>
- <tileset firstgid="85" name="Objects" tilewidth="64" tileheight="64" tilecount="450" columns="10">
-  <image source="../game/tiles/spritesheet_objects_64.png" width="672" height="2880"/>
+ <tileset firstgid="85" name="Objects" tilewidth="16" tileheight="16" tilecount="450" columns="10" tilerendersize="grid">
+  <image source="../game/tiles/spritesheet_objects_16.png" width="168" height="720"/>
   <tile id="130">
    <properties>
     <property name="Name" type="int" value="0"/>

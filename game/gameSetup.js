@@ -93,6 +93,7 @@ function onWindowResize()
     // update the canvas drawing buffer
     document.getElementById("gameCanvas").setAttribute("width", SCALEDCANVASWIDTH);
     document.getElementById("gameCanvas").setAttribute("height", SCALEDCANVASHEIGHT);
+    ctx.imageSmoothingEnabled = false;
 
     // update the CSS layout size so the element's box matches the buffer
     var canvasEl = document.getElementById("gameCanvas");

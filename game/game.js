@@ -229,7 +229,10 @@ tiles = new Image();
 bricksSpritesheet = new Image();
 
 imageSprites = new Image();
-imageSprites.src = "tiles/spritesheet_objects_64.png";
+imageSprites.src = "tiles/spritesheet_objects_16.png";
+// The bridge row contains sub-grid detail that cannot be represented at 16px.
+var bridgeSprites = new Image();
+bridgeSprites.src = "tiles/spritesheet_objects_64.png";
 
 
 
@@ -550,7 +553,7 @@ function loadMap(foregroundMap, backgroundMap)
 	lastBrickX = (brickcols * 64) - 64; //furthest right brick
 
 	//Load spritesheet images and set the total columns in sheet
-	bricksSpritesheet.src = "tiles\/spritesheet_mexico_64.png";
+	bricksSpritesheet.src = "tiles/spritesheet_mexico_16.png";
 	var columns = levels[level].tilesets[0].columns;
 
 	//reset the arrays
