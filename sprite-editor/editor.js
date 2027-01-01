@@ -26,6 +26,11 @@
     let frame = 0;
     let lastFrameTime = 0;
     let dirty = false;
+    let activeSprite = null;
+    let activeSpriteState = 0;
+    let librarySprite = null;
+    let librarySpriteState = 0;
+    let libraryReturnFocus = null;
 
     function number(id, min, max) {
         const element = $(id);
@@ -36,6 +41,8 @@
     function rows() { return Math.floor(sheet.height / cell); }
     function selectionWidth() { return Math.min(number('select-width', 1, 16), columns()); }
     function selectionHeight() { return Math.min(number('select-height', 1, 16), rows()); }
+    function animationStart() { return number('anim-start', 1, Math.max(1, columns() - selectionWidth() + 1)) - 1; }
+    function animationRow() { return number('anim-row', 1, Math.max(1, rows() - selectionHeight() + 1)) - 1; }
     function clampSelection() {
         selectedX = Math.max(0, Math.min(selectedX, columns() - selectionWidth()));
         selectedY = Math.max(0, Math.min(selectedY, rows() - selectionHeight()));
@@ -54,6 +61,8 @@
         clampSelection();
         const w = selectionWidth() * cell;
         const h = selectionHeight() * cell;
+        $('anim-start').max = Math.max(1, columns() - selectionWidth() + 1);
+        $('anim-row').max = Math.max(1, rows() - selectionHeight() + 1);
         editor.width = w * editorScale;
         editor.height = h * editorScale;
         editorContext.imageSmoothingEnabled = false;
@@ -189,8 +198,8 @@
     }
     function renderPreview() {
         const width = selectionWidth() * cell, height = selectionHeight() * cell;
-        const start = 0;
-        const row = number('anim-row', 1, rows()) - 1;
+        const start = animationStart();
+        const row = animationRow();
         const available = Math.max(1, Math.floor((sheet.width - start * cell) / width));
         const count = number('anim-count', 1, available);
         frame %= count;
@@ -199,8 +208,7 @@
         const fit = Math.min(preview.width / width, preview.height / height);
         const x = Math.floor((preview.width - width * fit) / 2);
         const y = Math.floor((preview.height - height * fit) / 2);
-        const sourceHeight = Math.min(height, sheet.height - row * cell);
-        previewContext.drawImage(sheet, (start + frame * selectionWidth()) * cell, row * cell, width, sourceHeight, x, y, width * fit, sourceHeight * fit);
+        previewContext.drawImage(sheet, (start + frame * selectionWidth()) * cell, row * cell, width, height, x, y, width * fit, height * fit);
         $('frame-label').textContent = `FRAME ${frame + 1} / ${count}`;
     }
     function animate(time) {
@@ -218,9 +226,121 @@
     function makeSheet(width, height) {
         sheet.width = width; sheet.height = height;
         selectedX = 0; selectedY = 0; frame = 0; history = []; future = []; clipboard = null; dirty = false;
+        activeSprite = null; activeSpriteState = 0;
         $('select-width').value = 1; $('select-height').value = 1;
-        $('anim-row').value = 1; $('anim-count').value = Math.min(4, columns());
+        $('anim-start').value = 1; $('anim-row').value = 1; $('anim-count').value = Math.min(4, columns());
+        renderSpriteSelection();
         render();
+    }
+
+    function spriteArtwork(config, index) {
+        return config.states[Math.max(0, Math.min(index, config.states.length - 1))];
+    }
+    function spriteThumbnailStyle(config, state, scale) {
+        const width = state.width * cell * scale;
+        const height = state.height * cell * scale;
+        return `width:${width}px;height:${height}px;background-image:url('${config.sheet.source}');background-size:${config.sheet.width * scale}px ${config.sheet.height * scale}px;background-position:${-state.x * cell * scale}px ${-state.y * cell * scale}px;`;
+    }
+    function renderSpriteSelection() {
+        const field = $('sprite-state-field');
+        if (!activeSprite) {
+            $('selected-sprite').textContent = 'Custom sheet';
+            $('selected-sprite-detail').textContent = 'Choose a game sprite to load its artwork and frames.';
+            field.hidden = true;
+            return;
+        }
+        const state = spriteArtwork(activeSprite, activeSpriteState);
+        $('selected-sprite').textContent = activeSprite.label;
+        $('selected-sprite-detail').textContent = `${state.label} · ${state.width * cell} × ${state.height * cell}px · ${state.frames === 1 ? 'single frame' : `${state.frames} frames`}`;
+        $('sprite-state').innerHTML = activeSprite.states.map((item, index) => `<option value="${index}">${item.label}</option>`).join('');
+        $('sprite-state').value = String(activeSpriteState);
+        field.hidden = false;
+    }
+    function applySpriteArtwork(config, index) {
+        const state = spriteArtwork(config, index);
+        activeSprite = config;
+        activeSpriteState = Math.max(0, Math.min(index, config.states.length - 1));
+        selectedX = state.x;
+        selectedY = state.y;
+        $('select-width').value = state.width;
+        $('select-height').value = state.height;
+        $('anim-start').value = state.x + 1;
+        $('anim-row').value = state.y + 1;
+        $('anim-count').value = state.frames;
+        $('anim-speed').value = state.speed;
+        frame = 0;
+        renderSpriteSelection();
+        render();
+    }
+    function renderSpriteList() {
+        const query = $('sprite-search').value.trim().toLowerCase();
+        const matches = spriteCatalog.filter(item => `${item.label} ${item.id} ${item.group} ${item.description}`.toLowerCase().includes(query));
+        $('sprite-list').innerHTML = matches.length ? matches.map(item => {
+            const state = item.states[0];
+            const selected = librarySprite && item.id === librarySprite.id;
+            return `<button class="sprite-card${selected ? ' active' : ''}" type="button" role="option" aria-selected="${selected}" data-sprite-id="${item.id}"><span class="sprite-thumb" style="${spriteThumbnailStyle(item, state, 2)}"></span><span class="sprite-card-copy"><strong>${item.label}</strong><span>${item.group} · ${state.frames === 1 ? 'single frame' : `${state.frames} frames`}</span></span></button>`;
+        }).join('') : '<p class="hint">No sprites match that search.</p>';
+    }
+    function renderLibraryDetail() {
+        if (!librarySprite) return;
+        const state = spriteArtwork(librarySprite, librarySpriteState);
+        const preview = $('sprite-library-preview');
+        preview.style.cssText = spriteThumbnailStyle(librarySprite, state, 4);
+        $('sprite-library-group').textContent = librarySprite.group;
+        $('sprite-library-name').textContent = librarySprite.label;
+        $('sprite-library-description').textContent = librarySprite.description;
+        $('sprite-library-state').innerHTML = librarySprite.states.map((item, index) => `<option value="${index}">${item.label}</option>`).join('');
+        $('sprite-library-state').value = String(librarySpriteState);
+        $('sprite-fact-size').textContent = `${state.width * cell} × ${state.height * cell} px`;
+        $('sprite-fact-animation').textContent = state.frames === 1 ? 'Single frame' : `${state.frames} frames · ${state.speed} ms`;
+        $('sprite-fact-position').textContent = `Column ${state.x + 1}, row ${state.y + 1}`;
+        $('sprite-library-message').textContent = state.note;
+        $('sprite-library-use').textContent = `Use ${librarySprite.label}`;
+    }
+    function chooseLibrarySprite(id) {
+        const config = spriteCatalog.find(item => item.id === id);
+        if (!config) return;
+        librarySprite = config;
+        librarySpriteState = 0;
+        renderSpriteList();
+        renderLibraryDetail();
+    }
+    function openSpriteLibrary(trigger) {
+        libraryReturnFocus = trigger || document.activeElement;
+        librarySprite = activeSprite || spriteCatalog[0];
+        librarySpriteState = activeSprite ? activeSpriteState : 0;
+        $('sprite-search').value = '';
+        $('sprite-library').hidden = false;
+        renderSpriteList();
+        renderLibraryDetail();
+        $('sprite-search').focus();
+    }
+    function closeSpriteLibrary() {
+        $('sprite-library').hidden = true;
+        if (libraryReturnFocus && typeof libraryReturnFocus.focus === 'function') libraryReturnFocus.focus();
+    }
+    function useLibrarySprite() {
+        if (!librarySprite) return;
+        if (dirty && !confirm('Load this game sprite and discard unsaved changes to the current sheet?')) return;
+        const config = librarySprite;
+        const stateIndex = librarySpriteState;
+        const image = new Image();
+        $('sprite-library-use').disabled = true;
+        $('sprite-library-message').textContent = `Loading ${config.sheet.filename}…`;
+        image.onload = () => {
+            makeSheet(image.width, image.height);
+            source.drawImage(image, 0, 0);
+            filename = config.sheet.filename;
+            applySpriteArtwork(config, stateIndex);
+            $('sprite-library-use').disabled = false;
+            closeSpriteLibrary();
+            message(`${config.label} loaded with its ${spriteArtwork(config, stateIndex).label.toLowerCase()} settings.`);
+        };
+        image.onerror = () => {
+            $('sprite-library-use').disabled = false;
+            $('sprite-library-message').textContent = `Could not load ${config.sheet.filename}. Serve the repository and try again.`;
+        };
+        image.src = config.sheet.source;
     }
 
     $('tools').addEventListener('click', event => { const button = event.target.closest('[data-tool]'); if (button) setTool(button.dataset.tool); });
@@ -237,10 +357,28 @@
         const rect = sheetView.getBoundingClientRect();
         selectedX = Math.floor((event.clientX - rect.left) / rect.width * sheet.width / cell);
         selectedY = Math.floor((event.clientY - rect.top) / rect.height * sheet.height / cell);
-        clampSelection(); $('anim-row').value = selectedY + 1; frame = 0; render();
+        clampSelection(); $('anim-start').value = selectedX + 1; $('anim-row').value = selectedY + 1; frame = 0; render();
     });
     ['grid', 'select-width', 'select-height'].forEach(id => $(id).addEventListener('change', render));
-    ['anim-row', 'anim-count', 'anim-speed'].forEach(id => $(id).addEventListener('input', () => { frame = 0; renderPreview(); }));
+    ['anim-start', 'anim-row', 'anim-count', 'anim-speed'].forEach(id => $(id).addEventListener('input', () => { frame = 0; renderPreview(); }));
+    $('sprite-library-button').addEventListener('click', event => openSpriteLibrary(event.currentTarget));
+    $('sprite-library-inline').addEventListener('click', event => openSpriteLibrary(event.currentTarget));
+    $('sprite-library-close').addEventListener('click', closeSpriteLibrary);
+    $('sprite-library-cancel').addEventListener('click', closeSpriteLibrary);
+    $('sprite-library').addEventListener('click', event => { if (event.target === $('sprite-library')) closeSpriteLibrary(); });
+    $('sprite-search').addEventListener('input', renderSpriteList);
+    $('sprite-list').addEventListener('click', event => {
+        const card = event.target.closest('[data-sprite-id]');
+        if (card) chooseLibrarySprite(card.dataset.spriteId);
+    });
+    $('sprite-library-state').addEventListener('change', event => {
+        librarySpriteState = Number.parseInt(event.target.value, 10) || 0;
+        renderLibraryDetail();
+    });
+    $('sprite-library-use').addEventListener('click', useLibrarySprite);
+    $('sprite-state').addEventListener('change', event => {
+        if (activeSprite) applySpriteArtwork(activeSprite, Number.parseInt(event.target.value, 10) || 0);
+    });
     $('undo').addEventListener('click', () => moveHistory(history, future));
     $('redo').addEventListener('click', () => moveHistory(future, history));
     $('copy').addEventListener('click', () => { clipboard = source.getImageData(selectedX * cell, selectedY * cell, selectionWidth() * cell, selectionHeight() * cell); render(); message('Selection copied.'); });
@@ -289,6 +427,7 @@
         }, 'image/png');
     });
     document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !$('sprite-library').hidden) { event.preventDefault(); closeSpriteLibrary(); return; }
         if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
         const key = event.key.toLowerCase();
         if ((event.metaKey || event.ctrlKey) && key === 'z') { event.preventDefault(); moveHistory(event.shiftKey ? future : history, event.shiftKey ? history : future); return; }
@@ -298,5 +437,12 @@
     });
     window.addEventListener('beforeunload', event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } });
     makeSheet(160, 16);
+    const params = new URLSearchParams(location.search);
+    librarySprite = spriteCatalog.find(item => item.id === params.get('sprite'));
+    if (librarySprite) {
+        librarySpriteState = Number(params.get('state')) || 0;
+        if (!librarySprite.states[librarySpriteState]) librarySpriteState = 0;
+        useLibrarySprite();
+    }
     requestAnimationFrame(animate);
 })();

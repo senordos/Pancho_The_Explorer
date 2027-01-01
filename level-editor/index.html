@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pancho · Level Editor</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header>
+    <div><h1>Pancho</h1><small>Level editor</small></div>
+    <select id="examples" aria-label="Load a Mexico map"><option value="">Local maps…</option></select>
+    <button id="new">New</button><button id="open">Open JSON</button>
+    <input type="file" id="file" accept=".json" hidden>
+    <span class="space"></span>
+    <button id="check">Check map</button><button id="play">▶ Playtest</button>
+    <button id="json">↓ JSON</button><button id="tmx">↓ TMX</button><button id="save" class="primary">Save both</button>
+</header>
+<main>
+    <aside>
+        <small>Layers</small><div id="layers"></div>
+        <hr>
+        <small id="library">Mexico tiles</small>
+        <div id="palette"></div>
+        <p id="hint"></p>
+    </aside>
+    <section>
+        <div class="bar">
+            <input id="name" aria-label="Map filename" maxlength="100">
+            <button id="resize">Resize</button>
+            <span class="space"></span>
+            <button id="undo">↶ Undo</button><button id="redo">↷ Redo</button>
+        </div>
+        <div class="bar" id="tools"></div>
+        <div id="stage"><canvas id="view" aria-label="Editable map"></canvas></div>
+        <div class="bar">
+            <label><input type="checkbox" id="grid" checked> Grid</label>
+            <span id="position"></span><span class="space"></span>
+            <button id="less" aria-label="Zoom out">−</button><span id="zoom"></span>
+            <button id="more" aria-label="Zoom in">+</button><button id="fit">Fit</button>
+        </div>
+    </section>
+    <aside>
+        <small>Navigator</small>
+        <canvas id="mini" title="Click to centre the map"></canvas>
+        <div id="size"></div>
+        <hr>
+        <small>Inspector</small>
+        <div id="details"></div>
+        <hr>
+        <div class="bar"><button id="copy">Copy</button><button id="paste">Paste</button><button id="remove">Delete</button></div>
+        <p id="help"></p>
+        <a id="art" href="../sprite-editor/" target="_blank" rel="noopener">Sprite editor ↗</a>
+    </aside>
+</main>
+<footer><span id="status" role="status"></span><span class="space"></span>Two fingers to pan · Pinch to zoom · Right-click to erase</footer>
+<dialog id="dimensions">
+    <form id="form">
+        <h2 id="heading"></h2>
+        <label>Width in tiles<input id="width" type="number" required min="1" max="10000"></label>
+        <label>Height in tiles<input id="height" type="number" required min="1" max="10000"></label>
+        <label id="anchorLabel">Keep fixed<select id="anchor"></select></label>
+        <p id="loss"></p>
+        <div class="bar"><button type="button" id="cancel">Cancel</button><button class="primary" id="apply">Apply</button></div>
+    </form>
+</dialog>
+<script src="../sprite-editor/catalog.js"></script>
+<script src="map.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

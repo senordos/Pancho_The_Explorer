@@ -1,0 +1,52 @@
+* { box-sizing:border-box }
+body { margin:0; height:100dvh; display:flex; flex-direction:column; background:#eee9df; color:#41362d; font:13px system-ui,sans-serif; accent-color:#c65331 }
+header,footer,.bar,#layers div { display:flex; align-items:center; gap:6px; flex-wrap:wrap }
+header,footer { padding:12px 18px; background:#fffcf6 }
+header:before { content:""; width:40px; height:40px; background:url(../game/tiles/spritesheet_objects_16.png) 0 0/420px 1800px; image-rendering:pixelated }
+h1 { margin:0; font: bold 21px Georgia }
+small { text-transform:uppercase; letter-spacing:1.4px; color:#986747; font:bold 10px system-ui }
+#examples { margin-left:16px }
+.space { flex:1 }
+main { flex:1; min-height:0; display:grid; grid-template-columns:254px minmax(280px,1fr) 248px; gap:10px; padding:10px }
+aside,section,dialog { border:1px solid #ddd4c6; background:#fffcf6; border-radius:10px; overflow:auto; padding:14px }
+section { display:flex; flex-direction:column; overflow:hidden; padding:0 }
+section .bar { padding:9px; border-bottom:1px solid #eee5da }
+button,input,select { color:inherit; font:600 12px system-ui; border:1px solid #ddd4c6; border-radius:6px; padding:7px; background:white; min-width:0 }
+button,select,input[type=checkbox] { cursor:pointer }
+button:hover:enabled,button.active { background:#fbe8da; color:#ac4126; border-color:#d87554 }
+button.primary { background:#bc4c2c; color:white; border-color:#bc4c2c }
+button:disabled { opacity:.42; cursor:default }
+#name { width:142px }
+#stage { position:relative; flex:1; min-height:0; background:#d9d2c6 }
+#view { position:absolute; width:100%; height:100%; cursor:crosshair; touch-action:none }
+#mini { width:100%; display:block; background:#e8f3f6; margin:12px 0 6px; cursor:pointer; touch-action:none }
+#layers div { margin-top:7px }
+#layers button { flex:1; text-align:left }
+hr { border:0; border-top:1px solid #e9e0d2; margin:17px 0 }
+#palette { margin-top:12px; display:grid; grid-template-columns:repeat(7,1fr); gap:2px }
+#palette.sprites { grid-template-columns:1fr; max-height:calc(100dvh - 370px); min-height:170px; overflow:auto; padding:3px }
+#palette.sprites button { min-height:42px }
+#palette button { display:flex; align-items:center; gap:9px; padding:1px; border-radius:4px; overflow:hidden }
+#palette button.active { outline:2px solid #c94e29; z-index:1 }
+#palette canvas { width:100%; image-rendering:pixelated }
+#palette.sprites canvas { width:32px }
+#palette.sprites button { text-align:left; padding:4px }
+#details label,form label { display:grid; grid-template-columns:1fr 98px; gap:5px; align-items:center; margin:9px 0; font-size:12px }
+#details select { max-width:100% }
+p,footer,#size,#position { line-height:1.55; font-size:12px; color:#786958 }
+a { color:#af4225; font-weight:650 }
+dialog { width:340px; padding:22px }
+dialog::backdrop { background:#28180b66 }
+@media(max-width:1040px) {
+    main { grid-template-columns:204px minmax(240px,1fr) 214px; gap:5px; padding:5px }
+    aside { padding:9px }
+    header,footer { padding:6px }
+    button { padding:6px }
+}
+@media(max-width:700px) {
+    body { height:auto }
+    main { grid-template-columns:1fr 1fr }
+    section { grid-column:1/-1; grid-row:1; height:64dvh }
+    aside { max-height:65dvh }
+    #details label { grid-template-columns:1fr }
+}
